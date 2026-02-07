@@ -3,18 +3,18 @@ version: '3.9' # Docker Compose のバージョン
 services:
   db:
     image: postgres:16 # 使用する公式 PostgreSQL 16 の Docker イメージ
-    container_name: kakeibo-postgres
+    container_name: kakeibo-postgres # コンテナ名
     environment:
       POSTGRES_USER: app # DB ユーザー名
       POSTGRES_PASSWORD: app # DB パスワード
-      POSTGRES_DB: kakeibo # データベース名
+      POSTGRES_DB: kakeibo # 起動時に自動作成されるデータベース名
     ports:
       - "5432:5432" # ホスト:コンテナ のポート対応
     volumes:
       - db_data:/var/lib/postgresql/data # DB のデータ永続化
 
   pgadmin: # ブラウザ GUI でPostgresを管理できるツール
-    image: dpage/pgadmin4:8 
+    image: dpage/pgadmin4:8
     container_name: kakeibo-pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@example.com
